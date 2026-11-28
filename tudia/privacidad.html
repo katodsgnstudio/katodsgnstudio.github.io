@@ -1,0 +1,539 @@
+<!DOCTYPE html>
+<html lang="es-CO">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Política de Privacidad — TuDía | Kato.dsgn</title>
+  <meta name="description" content="Política de Privacidad de TuDía, aplicación de rutina diaria y recordatorios creada por Kato.dsgn. Datos 100% locales en tu teléfono, sin cuentas ni telemetría." />
+  <meta name="theme-color" content="#FAF8F5" media="(prefers-color-scheme: light)" />
+  <meta name="theme-color" content="#151917" media="(prefers-color-scheme: dark)" />
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=Plus+Jakarta+Sans:wght@400;500;600;700&display=swap" rel="stylesheet" />
+  <style>
+    :root {
+      --bg-screen: #FAF8F5;
+      --bg-card: #FFFFFF;
+      --bg-pill: #EFECE6;
+      --stroke-subtle: #E8E3DA;
+      --text-primary: #262220;
+      --text-secondary: #6E655F;
+      --accent: #B84A24;
+      --accent-container: #FCECE5;
+      --on-accent-container: #9E3B19;
+      --peach-soft: #FFBE98;
+      --done-bg: #E4F3EA;
+      --done-text: #1F6E43;
+      --shadow: 0 8px 28px rgba(38, 34, 32, 0.05);
+    }
+
+    @media (prefers-color-scheme: dark) {
+      :root:not([data-theme="light"]) {
+        --bg-screen: #151917;
+        --bg-card: #1F2522;
+        --bg-pill: #2A312D;
+        --stroke-subtle: #2E3632;
+        --text-primary: #F4F1EC;
+        --text-secondary: #B2ABA5;
+        --accent: #F29B78;
+        --accent-container: #33211A;
+        --on-accent-container: #FFD6C4;
+        --peach-soft: #D9825E;
+        --done-bg: #1B2D24;
+        --done-text: #8CD9AF;
+        --shadow: 0 10px 30px rgba(0, 0, 0, 0.28);
+      }
+    }
+
+    :root[data-theme="dark"] {
+      --bg-screen: #151917;
+      --bg-card: #1F2522;
+      --bg-pill: #2A312D;
+      --stroke-subtle: #2E3632;
+      --text-primary: #F4F1EC;
+      --text-secondary: #B2ABA5;
+      --accent: #F29B78;
+      --accent-container: #33211A;
+      --on-accent-container: #FFD6C4;
+      --peach-soft: #D9825E;
+      --done-bg: #1B2D24;
+      --done-text: #8CD9AF;
+      --shadow: 0 10px 30px rgba(0, 0, 0, 0.28);
+    }
+
+    * {
+      box-sizing: border-box;
+    }
+
+    html {
+      scroll-behavior: smooth;
+    }
+
+    body {
+      margin: 0;
+      font-family: "Plus Jakarta Sans", -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, sans-serif;
+      background-color: var(--bg-screen);
+      color: var(--text-primary);
+      line-height: 1.65;
+      -webkit-font-smoothing: antialiased;
+      transition: background-color 0.2s ease, color 0.2s ease;
+    }
+
+    .container {
+      max-width: 780px;
+      margin: 0 auto;
+      padding: 28px 18px 56px;
+    }
+
+    .topbar {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 12px;
+      margin-bottom: 22px;
+    }
+
+    .brand {
+      display: inline-flex;
+      align-items: center;
+      gap: 10px;
+      text-decoration: none;
+      color: var(--text-primary);
+      font-weight: 700;
+      font-size: 1rem;
+      letter-spacing: -0.01em;
+    }
+
+    .brand-dot {
+      width: 14px;
+      height: 14px;
+      border-radius: 50%;
+      background: linear-gradient(135deg, var(--accent), var(--peach-soft));
+      flex-shrink: 0;
+    }
+
+    .brand-sub {
+      color: var(--text-secondary);
+      font-weight: 500;
+      font-size: 0.9rem;
+    }
+
+    .theme-btn {
+      appearance: none;
+      border: 1px solid var(--stroke-subtle);
+      background: var(--bg-card);
+      color: var(--text-primary);
+      font-family: inherit;
+      font-size: 0.85rem;
+      font-weight: 600;
+      padding: 8px 14px;
+      border-radius: 999px;
+      cursor: pointer;
+      transition: transform 0.15s ease, border-color 0.15s ease;
+    }
+
+    .theme-btn:hover {
+      border-color: var(--accent);
+    }
+
+    .theme-btn:active {
+      transform: scale(0.97);
+    }
+
+    .hero {
+      background: var(--bg-card);
+      border: 1px solid var(--stroke-subtle);
+      border-radius: 24px;
+      padding: 28px 24px;
+      box-shadow: var(--shadow);
+      margin-bottom: 18px;
+    }
+
+    .pill {
+      display: inline-flex;
+      align-items: center;
+      gap: 6px;
+      background: var(--accent-container);
+      color: var(--on-accent-container);
+      font-size: 0.8rem;
+      font-weight: 700;
+      padding: 6px 12px;
+      border-radius: 999px;
+      margin-bottom: 14px;
+    }
+
+    h1 {
+      margin: 0 0 10px;
+      font-size: clamp(1.6rem, 3.2vw, 2.05rem);
+      line-height: 1.22;
+      letter-spacing: -0.02em;
+    }
+
+    .lead {
+      margin: 0 0 18px;
+      color: var(--text-secondary);
+      font-size: 1rem;
+    }
+
+    .meta {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 8px 16px;
+      font-size: 0.85rem;
+      color: var(--text-secondary);
+      padding-top: 14px;
+      border-top: 1px solid var(--stroke-subtle);
+    }
+
+    .summary-grid {
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(170px, 1fr));
+      gap: 10px;
+      margin-bottom: 18px;
+    }
+
+    .summary-item {
+      background: var(--bg-card);
+      border: 1px solid var(--stroke-subtle);
+      border-radius: 18px;
+      padding: 14px 15px;
+    }
+
+    .summary-badge {
+      display: inline-block;
+      background: var(--done-bg);
+      color: var(--done-text);
+      font-size: 0.74rem;
+      font-weight: 700;
+      padding: 3px 9px;
+      border-radius: 10px;
+      margin-bottom: 8px;
+    }
+
+    .summary-item h2 {
+      margin: 0 0 4px;
+      font-size: 0.95rem;
+      font-weight: 700;
+    }
+
+    .summary-item p {
+      margin: 0;
+      font-size: 0.84rem;
+      color: var(--text-secondary);
+      line-height: 1.45;
+    }
+
+    .card {
+      background: var(--bg-card);
+      border: 1px solid var(--stroke-subtle);
+      border-radius: 20px;
+      padding: 22px 22px;
+      margin-bottom: 14px;
+    }
+
+    .card h2 {
+      margin: 0 0 10px;
+      font-size: 1.12rem;
+      letter-spacing: -0.01em;
+      display: flex;
+      align-items: center;
+      gap: 8px;
+    }
+
+    .num {
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      width: 26px;
+      height: 26px;
+      border-radius: 10px;
+      background: var(--accent-container);
+      color: var(--on-accent-container);
+      font-size: 0.82rem;
+      font-weight: 700;
+      flex-shrink: 0;
+    }
+
+    .card p {
+      margin: 0 0 10px;
+      color: var(--text-secondary);
+      font-size: 0.95rem;
+    }
+
+    .card p:last-child {
+      margin-bottom: 0;
+    }
+
+    ul {
+      margin: 8px 0 0;
+      padding-left: 18px;
+      color: var(--text-secondary);
+      font-size: 0.94rem;
+    }
+
+    li {
+      margin-bottom: 8px;
+    }
+
+    li:last-child {
+      margin-bottom: 0;
+    }
+
+    strong {
+      color: var(--text-primary);
+      font-weight: 600;
+    }
+
+    a {
+      color: var(--accent);
+      text-decoration: underline;
+      text-underline-offset: 3px;
+    }
+
+    .callout {
+      background: var(--bg-pill);
+      border-radius: 14px;
+      padding: 13px 15px;
+      margin-top: 12px;
+      font-size: 0.9rem;
+      color: var(--text-primary);
+    }
+
+    .contact-box {
+      display: flex;
+      flex-wrap: wrap;
+      align-items: center;
+      justify-content: space-between;
+      gap: 12px;
+      background: var(--accent-container);
+      border-radius: 16px;
+      padding: 16px 18px;
+      margin-top: 12px;
+    }
+
+    .contact-box span {
+      font-size: 0.9rem;
+      color: var(--on-accent-container);
+      font-weight: 600;
+    }
+
+    .contact-link {
+      display: inline-block;
+      background: var(--accent);
+      color: #FFFFFF;
+      text-decoration: none;
+      font-weight: 700;
+      font-size: 0.88rem;
+      padding: 9px 15px;
+      border-radius: 999px;
+    }
+
+    :root[data-theme="dark"] .contact-link {
+      color: #151917;
+    }
+
+    @media (prefers-color-scheme: dark) {
+      :root:not([data-theme="light"]) .contact-link {
+        color: #151917;
+      }
+    }
+
+    footer {
+      margin-top: 26px;
+      text-align: center;
+      color: var(--text-secondary);
+      font-size: 0.85rem;
+    }
+
+    @media (max-width: 520px) {
+      .hero {
+        padding: 22px 18px;
+        border-radius: 20px;
+      }
+      .card {
+        padding: 18px 16px;
+        border-radius: 18px;
+      }
+    }
+  </style>
+</head>
+<body>
+  <main class="container">
+    <header class="topbar">
+      <div class="brand">
+        <span class="brand-dot" aria-hidden="true"></span>
+        <span>TuDía</span>
+        <span class="brand-sub">• Kato.dsgn</span>
+      </div>
+      <button type="button" class="theme-btn" id="themeToggle" aria-label="Cambiar tema día o noche">
+        🌙 Modo noche
+      </button>
+    </header>
+
+    <section class="hero">
+      <div class="pill">Política de Privacidad</div>
+      <h1>Tu rutina es tuya. Tus datos se quedan en tu teléfono.</h1>
+      <p class="lead">
+        En <strong>TuDía</strong> creemos que organizar tus pendientes diarios, medicamentos, pagos y tareas del hogar
+        no debería exigir cuentas, contraseñas ni rastreo. Aquí te explicamos con claridad qué información maneja la aplicación y cómo se protege.
+      </p>
+      <div class="meta">
+        <span><strong>Aplicación:</strong> TuDía (<code>com.katodsgn.aldia</code>)</span>
+        <span><strong>Estudio:</strong> Kato.dsgn (Colombia)</span>
+        <span><strong>Última actualización:</strong> 28 de noviembre de 2026</span>
+      </div>
+    </section>
+
+    <section class="summary-grid" aria-label="Resumen de privacidad">
+      <article class="summary-item">
+        <span class="summary-badge">100% local</span>
+        <h2>Sin servidores propios</h2>
+        <p>Tus recordatorios y notas viven únicamente en la memoria de tu dispositivo.</p>
+      </article>
+      <article class="summary-item">
+        <span class="summary-badge">Cero cuentas</span>
+        <h2>Sin registro</h2>
+        <p>No pedimos correo, nombre, teléfono ni inicio de sesión para usar la app.</p>
+      </article>
+      <article class="summary-item">
+        <span class="summary-badge">Cero rastreo</span>
+        <h2>Sin telemetría</h2>
+        <p>No recopilamos estadísticas de comportamiento ni vendemos datos a terceros.</p>
+      </article>
+      <article class="summary-item">
+        <span class="summary-badge">Publicidad ética</span>
+        <h2>Anuncios con npa=1</h2>
+        <p>En la versión gratuita los anuncios son no personalizados; puedes quitarlos con un pago único.</p>
+      </article>
+    </section>
+
+    <section class="card">
+      <h2><span class="num">1</span> Responsable de la aplicación</h2>
+      <p>
+        <strong>TuDía</strong> es una aplicación móvil desarrollada y publicada por el estudio independiente
+        <strong>Kato.dsgn</strong> (Colombia). Si tienes dudas sobre esta Política de Privacidad o sobre el manejo
+        de la información dentro de la aplicación, puedes escribirnos directamente a
+        <a href="mailto:katodsgn.studio@gmail.com">katodsgn.studio@gmail.com</a>.
+      </p>
+    </section>
+
+    <section class="card">
+      <h2><span class="num">2</span> Datos que creas dentro de TuDía</h2>
+      <p>
+        Toda la información que anotas en la app —títulos de recordatorios, notas opcionales, categorías
+        (como Medicamentos, Pagos, Hogar, Trabajo o Personal), horarios, frecuencias de repetición,
+        registro breve de tareas completadas y ajustes de sonido o tema— se guarda <strong>exclusivamente de forma local</strong>
+        en el almacenamiento privado de tu teléfono.
+      </p>
+      <ul>
+        <li><strong>Sin copia automática en la nube:</strong> la app está configurada con respaldo automático desactivado (<code>allowBackup="false"</code>) para evitar que tus recordatorios locales se suban automáticamente sin tu intervención.</li>
+        <li><strong>Sin acceso externo:</strong> Kato.dsgn no tiene servidores propios ni acceso remoto a lo que escribes en TuDía.</li>
+        <li><strong>Control total para borrar:</strong> si eliminas un recordatorio, borras los datos de la app desde los ajustes de Android o desinstalas TuDía, la información almacenada en el dispositivo se elimina por completo.</li>
+      </ul>
+    </section>
+
+    <section class="card">
+      <h2><span class="num">3</span> Exportación e importación manual (.json y .csv)</h2>
+      <p>
+        Desde el menú de <strong>Ajustes</strong> puedes exportar tus recordatorios a un archivo <code>.json</code> o
+        <code>.csv</code>, o importar una copia previa. Esa acción solo ocurre cuando tú la solicitas expresamente:
+        tú eliges en qué carpeta o servicio guardar el archivo. Kato.dsgn nunca recibe, lee ni almacena esas copias.
+      </p>
+    </section>
+
+    <section class="card">
+      <h2><span class="num">4</span> Permisos que solicita la aplicación</h2>
+      <p>TuDía pide únicamente los permisos necesarios para avisarte a tiempo y funcionar de forma fluida:</p>
+      <ul>
+        <li><strong>Notificaciones y alarmas exactas:</strong> para mostrarte tus avisos a la hora elegida, permitir marcar como hecho o posponer <code>+15 min</code> desde la notificación y activar el re-aviso suave de 10 minutos si lo configuras.</li>
+        <li><strong>Ejecución al reiniciar el teléfono:</strong> para volver a programar tus alarmas locales después de apagar o reiniciar el dispositivo.</li>
+        <li><strong>Vibración:</strong> para acompañar tus alertas y toques en la interfaz según la configuración de tu equipo.</li>
+        <li><strong>Acceso a red (servicios de Google):</strong> utilizado únicamente por los módulos oficiales de Google para cargar el banner discreto en la versión gratuita y validar compras o restauraciones en Google Play.</li>
+      </ul>
+    </section>
+
+    <section class="card">
+      <h2><span class="num">5</span> Anuncios no personalizados (Google AdMob)</h2>
+      <p>
+        Para sostener el desarrollo gratuito de TuDía, la aplicación incluye un único banner discreto mediante
+        <strong>Google AdMob</strong>. Hemos configurado las solicitudes con el parámetro de
+        <strong>anuncios no personalizados (<code>npa=1</code>)</strong>, por lo que no se utilizan tus intereses ni tu
+        historial de comportamiento para mostrarte publicidad personalizada.
+      </p>
+      <p>
+        De acuerdo con el funcionamiento estándar del SDK de Google Mobile Ads, Google puede procesar datos técnicos
+        mínimos (como dirección IP aproximada, identificadores técnicos del dispositivo e interacciones básicas con el
+        anuncio) exclusivamente para entregar publicidad no personalizada, limitar la frecuencia de los anuncios,
+        generar métricas agregadas y prevenir fraude o tráfico inválido.
+      </p>
+      <div class="callout">
+        Puedes consultar cómo Google trata esta información en la
+        <a href="https://policies.google.com/privacy" target="_blank" rel="noopener noreferrer">Política de Privacidad de Google</a>
+        y en su información sobre
+        <a href="https://policies.google.com/technologies/partner-sites" target="_blank" rel="noopener noreferrer">tecnologías publicitarias en sitios y apps asociados</a>.
+      </div>
+    </section>
+
+    <section class="card">
+      <h2><span class="num">6</span> Compras dentro de la app (Google Play Billing)</h2>
+      <p>
+        TuDía ofrece opciones transparentes para apoyar el proyecto, gestionadas al 100% mediante la pasarela oficial de
+        <strong>Google Play Billing</strong>:
+      </p>
+      <ul>
+        <li><strong>Versión completa (pago único):</strong> desbloquea la app permanentemente sin anuncios, sin suscripciones ni cobros recurrentes.</li>
+        <li><strong>Propina voluntaria:</strong> un aporte libre y puntual para apoyar el desarrollo independiente de Kato.dsgn.</li>
+      </ul>
+      <p>
+        <strong>Kato.dsgn no recopila ni tiene acceso</strong> a tu número de tarjeta, cuenta bancaria, documento ni datos
+        de facturación. Google Play procesa la transacción bajo sus propios términos y solo nos entrega una confirmación
+        técnica del estado de la compra para activar o restaurar tu versión sin anuncios.
+      </p>
+    </section>
+
+    <section class="card">
+      <h2><span class="num">7</span> Público objetivo y menores de edad</h2>
+      <p>
+        TuDía está diseñada para público general y personas mayores de 13 años. No está dirigida a menores de 13 años
+        ni recopila intencionalmente información personal de niños.
+      </p>
+    </section>
+
+    <section class="card">
+      <h2><span class="num">8</span> Cambios a esta política y contacto</h2>
+      <p>
+        Si en el futuro incorporamos mejoras que impliquen algún cambio en el tratamiento de datos, actualizaremos esta
+        página antes de publicar la nueva versión en Google Play e indicaremos la fecha de actualización en la parte superior.
+      </p>
+      <div class="contact-box">
+        <span>¿Preguntas sobre privacidad o soporte en TuDía?</span>
+        <a class="contact-link" href="mailto:katodsgn.studio@gmail.com">katodsgn.studio@gmail.com</a>
+      </div>
+    </section>
+
+    <footer>
+      <p>© 2026 Kato.dsgn • TuDía — Herramienta cotidiana enfocada en Hoy.</p>
+    </footer>
+  </main>
+
+  <script>
+    (function () {
+      var btn = document.getElementById("themeToggle");
+      var root = document.documentElement;
+      var prefersDark = window.matchMedia && window.matchMedia("(prefers-color-scheme: dark)").matches;
+      var current = prefersDark ? "dark" : "light";
+
+      function updateLabel() {
+        btn.textContent = current === "dark" ? "☀️ Modo día" : "🌙 Modo noche";
+      }
+
+      updateLabel();
+      btn.addEventListener("click", function () {
+        current = current === "dark" ? "light" : "dark";
+        root.setAttribute("data-theme", current);
+        updateLabel();
+      });
+    })();
+  </script>
+</body>
+</html>
