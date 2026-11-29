@@ -1,0 +1,366 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Kato.dsgn — Apps Android ligeras, éticas y al uso</title>
+  <meta name="description" content="Suite de aplicaciones Android ligeras, minimalistas y 100% locales hechas en Colombia por Kato.dsgn: CuentaClara, TuDía y TuNota." />
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=Fredoka:wght@600;700&family=Poppins:wght@400;500;600&display=swap" rel="stylesheet" />
+  <style>
+    :root {
+      --bg: #FAF8F5;
+      --surface: #FFFFFF;
+      --surface-soft: #F2EFEA;
+      --text: #14141A;
+      --text-muted: #5B635E;
+      --border: rgba(20, 20, 26, 0.08);
+      --brand-blue: #1D5BFF;
+      --brand-orange: #FF6B35;
+      --sage-bg: #E6F3EC;
+      --sage-fg: #1F6B48;
+      --amber-bg: #FFF1DF;
+      --amber-fg: #9A5508;
+      --indigo-bg: #EAF0FF;
+      --indigo-fg: #2648A6;
+    }
+
+    [data-theme="dark"] {
+      --bg: #14141A;
+      --surface: #1D1D26;
+      --surface-soft: #262632;
+      --text: #FAF8F5;
+      --text-muted: #A9AEB5;
+      --border: rgba(250, 248, 245, 0.1);
+      --brand-blue: #4C7FFF;
+      --brand-orange: #FF7E4D;
+      --sage-bg: rgba(74, 185, 130, 0.16);
+      --sage-fg: #7FE0AF;
+      --amber-bg: rgba(255, 179, 71, 0.16);
+      --amber-fg: #FFC978;
+      --indigo-bg: rgba(92, 138, 255, 0.18);
+      --indigo-fg: #9AB7FF;
+    }
+
+    * { box-sizing: border-box; }
+
+    body {
+      margin: 0;
+      font-family: "Poppins", -apple-system, BlinkMacSystemFont, "Segoe UI", sans-serif;
+      background: var(--bg);
+      color: var(--text);
+      line-height: 1.6;
+      transition: background 0.2s ease, color 0.2s ease;
+    }
+
+    .wrap {
+      max-width: 960px;
+      margin: 0 auto;
+      padding: 24px 20px 56px;
+    }
+
+    header {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 16px;
+      margin-bottom: 44px;
+    }
+
+    .brand {
+      display: inline-flex;
+      align-items: center;
+      gap: 10px;
+      text-decoration: none;
+      color: var(--text);
+    }
+
+    .brand-mark {
+      width: 38px;
+      height: 38px;
+      border-radius: 50%;
+      background: #14141A;
+      color: #FAF8F5;
+      display: grid;
+      place-items: center;
+      font-family: "Fredoka", sans-serif;
+      font-weight: 700;
+      font-size: 1.15rem;
+      border: 2px solid var(--brand-orange);
+    }
+
+    .brand-name {
+      font-family: "Fredoka", sans-serif;
+      font-weight: 700;
+      font-size: 1.35rem;
+      letter-spacing: -0.02em;
+    }
+
+    .brand-name span { color: var(--brand-orange); }
+
+    .nav-actions {
+      display: flex;
+      align-items: center;
+      gap: 10px;
+    }
+
+    .btn-pill {
+      display: inline-flex;
+      align-items: center;
+      gap: 6px;
+      padding: 9px 16px;
+      border-radius: 999px;
+      font-size: 0.88rem;
+      font-weight: 500;
+      text-decoration: none;
+      border: 1px solid var(--border);
+      background: var(--surface);
+      color: var(--text);
+      cursor: pointer;
+      font-family: inherit;
+    }
+
+    .btn-primary {
+      background: var(--brand-blue);
+      color: #FFFFFF;
+      border-color: transparent;
+    }
+
+    .hero {
+      background: var(--surface);
+      border: 1px solid var(--border);
+      border-radius: 24px;
+      padding: 36px 32px;
+      margin-bottom: 28px;
+    }
+
+    .eyebrow {
+      display: inline-block;
+      font-size: 0.8rem;
+      font-weight: 600;
+      color: var(--brand-orange);
+      text-transform: uppercase;
+      letter-spacing: 0.06em;
+      margin-bottom: 10px;
+    }
+
+    h1 {
+      font-family: "Fredoka", sans-serif;
+      font-size: clamp(1.9rem, 4vw, 2.7rem);
+      line-height: 1.15;
+      margin: 0 0 14px;
+      letter-spacing: -0.02em;
+    }
+
+    .hero p {
+      max-width: 640px;
+      color: var(--text-muted);
+      margin: 0 0 22px;
+      font-size: 1rem;
+    }
+
+    .pillars {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 10px;
+    }
+
+    .pillar {
+      background: var(--surface-soft);
+      padding: 8px 14px;
+      border-radius: 999px;
+      font-size: 0.84rem;
+      font-weight: 500;
+    }
+
+    .section-title {
+      font-family: "Fredoka", sans-serif;
+      font-size: 1.4rem;
+      margin: 34px 0 16px;
+    }
+
+    .grid {
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(260px, 1fr));
+      gap: 18px;
+    }
+
+    .card {
+      background: var(--surface);
+      border: 1px solid var(--border);
+      border-radius: 22px;
+      padding: 24px;
+      display: flex;
+      flex-direction: column;
+      justify-content: space-between;
+      gap: 16px;
+    }
+
+    .badge {
+      display: inline-block;
+      padding: 5px 12px;
+      border-radius: 999px;
+      font-size: 0.76rem;
+      font-weight: 600;
+      margin-bottom: 10px;
+    }
+
+    .badge-sage { background: var(--sage-bg); color: var(--sage-fg); }
+    .badge-amber { background: var(--amber-bg); color: var(--amber-fg); }
+    .badge-indigo { background: var(--indigo-bg); color: var(--indigo-fg); }
+
+    .card h2 {
+      font-family: "Fredoka", sans-serif;
+      font-size: 1.35rem;
+      margin: 0 0 8px;
+    }
+
+    .card p {
+      margin: 0;
+      color: var(--text-muted);
+      font-size: 0.92rem;
+    }
+
+    .card-footer {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 10px;
+      padding-top: 12px;
+      border-top: 1px solid var(--border);
+      font-size: 0.82rem;
+    }
+
+    .card-footer a {
+      color: var(--brand-blue);
+      text-decoration: none;
+      font-weight: 500;
+    }
+
+    footer {
+      margin-top: 48px;
+      padding-top: 24px;
+      border-top: 1px solid var(--border);
+      display: flex;
+      flex-wrap: wrap;
+      justify-content: space-between;
+      gap: 14px;
+      font-size: 0.88rem;
+      color: var(--text-muted);
+    }
+
+    footer a {
+      color: var(--text);
+      text-decoration: none;
+      font-weight: 500;
+    }
+
+    @media (max-width: 600px) {
+      .hero { padding: 26px 20px; }
+      header { margin-bottom: 28px; }
+    }
+  </style>
+</head>
+<body>
+  <div class="wrap">
+    <header>
+      <a class="brand" href="/">
+        <span class="brand-mark">K</span>
+        <span class="brand-name">Kato<span>.</span>dsgn</span>
+      </a>
+      <div class="nav-actions">
+        <a class="btn-pill" href="https://www.behance.net/katodesignstudio" target="_blank" rel="noopener">Behance</a>
+        <button class="btn-pill" id="themeToggle" type="button" aria-label="Cambiar tema">🌙 Noche</button>
+      </div>
+    </header>
+
+    <section class="hero">
+      <span class="eyebrow">Diseñado en Colombia · Android Indie</span>
+      <h1>Apps ligeras, éticas y al uso para tu día a día.</h1>
+      <p>
+        En <strong>Kato.dsgn</strong> creamos herramientas cotidianas rápidas, claras y sin ruido:
+        sin cuentas obligatorias, sin rastreo y sin suscripciones abusivas.
+      </p>
+      <div class="pillars">
+        <span class="pillar">⚡ Ligeras (~2–4 MB)</span>
+        <span class="pillar">🔒 100% locales</span>
+        <span class="pillar">🌿 Cero popups invasivos</span>
+      </div>
+    </section>
+
+    <h2 class="section-title">Suite de Apps</h2>
+    <section class="grid">
+      <article class="card">
+        <div>
+          <span class="badge badge-sage">Finanzas personales</span>
+          <h2>CuentaClara</h2>
+          <p>Controla tus ingresos y gastos en pesos colombianos (COP) en 1 o 2 toques, con saldo real vs. proyectado y respaldos locales.</p>
+        </div>
+        <div class="card-footer">
+          <span>Próximamente en Play Store</span>
+          <a href="/cuentaclara/privacidad.html">Privacidad →</a>
+        </div>
+      </article>
+
+      <article class="card">
+        <div>
+          <span class="badge badge-amber">Rutina diaria</span>
+          <h2>TuDía</h2>
+          <p>Organiza tus hábitos, medicamentos y pagos fijos en un solo lugar, con repeticiones simples y widget de próximos.</p>
+        </div>
+        <div class="card-footer">
+          <span>En preparación</span>
+          <a href="/tudia/privacidad.html">Privacidad →</a>
+        </div>
+      </article>
+
+      <article class="card">
+        <div>
+          <span class="badge badge-indigo">Notas rápidas</span>
+          <h2>TuNota</h2>
+          <p>Anota ideas, listas y datos frecuentes al instante en tarjetas limpias, con exportación local y sin distracciones.</p>
+        </div>
+        <div class="card-footer">
+          <span>En preparación</span>
+          <a href="/tunota/privacidad.html">Privacidad →</a>
+        </div>
+      </article>
+    </section>
+
+    <footer>
+      <span>© 2026 <strong>Kato.dsgn</strong> · Barranquilla, Colombia</span>
+      <div>
+        <a href="mailto:katodsgn.studio@gmail.com">katodsgn.studio@gmail.com</a>
+      </div>
+    </footer>
+  </div>
+
+  <script>
+    (function () {
+      const root = document.documentElement;
+      const btn = document.getElementById("themeToggle");
+      const saved = localStorage.getItem("kato_theme");
+      const prefersDark = window.matchMedia("(prefers-color-scheme: dark)").matches;
+      const initial = saved || (prefersDark ? "dark" : "light");
+
+      function apply(theme) {
+        if (theme === "dark") {
+          root.setAttribute("data-theme", "dark");
+          btn.textContent = "☀️ Día";
+        } else {
+          root.removeAttribute("data-theme");
+          btn.textContent = "🌙 Noche";
+        }
+      }
+
+      apply(initial);
+      btn.addEventListener("click", function () {
+        const next = root.getAttribute("data-theme") === "dark" ? "light" : "dark";
+        localStorage.setItem("kato_theme", next);
+        apply(next);
+      });
+    })();
+  </script>
+</body>
+</html>
