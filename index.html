@@ -1,366 +1,895 @@
 <!DOCTYPE html>
-<html lang="es">
+<html lang="es-CO">
 <head>
-  <meta charset="UTF-8" />
-  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
-  <title>Kato.dsgn — Apps Android ligeras, éticas y al uso</title>
-  <meta name="description" content="Suite de aplicaciones Android ligeras, minimalistas y 100% locales hechas en Colombia por Kato.dsgn: CuentaClara, TuDía y TuNota." />
-  <link rel="preconnect" href="https://fonts.googleapis.com" />
-  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
-  <link href="https://fonts.googleapis.com/css2?family=Fredoka:wght@600;700&family=Poppins:wght@400;500;600&display=swap" rel="stylesheet" />
-  <style>
-    :root {
-      --bg: #FAF8F5;
-      --surface: #FFFFFF;
-      --surface-soft: #F2EFEA;
-      --text: #14141A;
-      --text-muted: #5B635E;
-      --border: rgba(20, 20, 26, 0.08);
-      --brand-blue: #1D5BFF;
-      --brand-orange: #FF6B35;
-      --sage-bg: #E6F3EC;
-      --sage-fg: #1F6B48;
-      --amber-bg: #FFF1DF;
-      --amber-fg: #9A5508;
-      --indigo-bg: #EAF0FF;
-      --indigo-fg: #2648A6;
-    }
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Kato.dsgn — Diseño gráfico, branding y apps Android éticas · Barranquilla</title>
+  <meta name="description" content="Estudio indie en Barranquilla, Colombia. Diseño marcas e ilustraciones con carácter, y construyo apps Android ligeras, sin cuentas y sin rastreo.">
+  <meta name="color-scheme" content="light dark">
+  <meta name="theme-color" content="#2363E5" id="meta-theme-color">
+  <link rel="canonical" href="https://katodsgnstudio.github.io/">
 
-    [data-theme="dark"] {
-      --bg: #14141A;
-      --surface: #1D1D26;
-      --surface-soft: #262632;
-      --text: #FAF8F5;
-      --text-muted: #A9AEB5;
-      --border: rgba(250, 248, 245, 0.1);
-      --brand-blue: #4C7FFF;
-      --brand-orange: #FF7E4D;
-      --sage-bg: rgba(74, 185, 130, 0.16);
-      --sage-fg: #7FE0AF;
-      --amber-bg: rgba(255, 179, 71, 0.16);
-      --amber-fg: #FFC978;
-      --indigo-bg: rgba(92, 138, 255, 0.18);
-      --indigo-fg: #9AB7FF;
-    }
+  <!-- Open Graph & Twitter -->
+  <meta property="og:type" content="website">
+  <meta property="og:locale" content="es_CO">
+  <meta property="og:site_name" content="Kato.dsgn">
+  <meta property="og:title" content="Kato.dsgn — Diseño que se siente. Apps que no estorban.">
+  <meta property="og:description" content="Marcas e ilustraciones con carácter, y apps Android ligeras (~1.7 MB), 100% locales y sin rastreo.">
+  <meta property="og:url" content="https://katodsgnstudio.github.io/">
+  <!-- TODO: Generar og-cover.png 1200x630 a partir de PORTADA PORTAFOLIO 2026.jpg -->
+  <meta property="og:image" content="https://katodsgnstudio.github.io/assets/img/brand/logo_kato_circulo_negro.png">
+  <meta name="twitter:card" content="summary_large_image">
 
-    * { box-sizing: border-box; }
+  <!-- Favicons -->
+  <link rel="icon" type="image/png" href="assets/img/brand/isotipo_k_circulo_crema.png">
+  <link rel="apple-touch-icon" href="assets/img/brand/isotipo_k_circulo_crema.png">
 
-    body {
-      margin: 0;
-      font-family: "Poppins", -apple-system, BlinkMacSystemFont, "Segoe UI", sans-serif;
-      background: var(--bg);
-      color: var(--text);
-      line-height: 1.6;
-      transition: background 0.2s ease, color 0.2s ease;
-    }
+  <!-- Preload fuentes locales -->
+  <link rel="preload" href="assets/fonts/fredoka-700-latin.woff2" as="font" type="font/woff2" crossorigin>
+  <link rel="preload" href="assets/fonts/poppins-400-latin.woff2" as="font" type="font/woff2" crossorigin>
 
-    .wrap {
-      max-width: 960px;
-      margin: 0 auto;
-      padding: 24px 20px 56px;
-    }
+  <!-- TODO: Quitar enlace a Google Fonts al copiar los .woff2 en assets/fonts/ -->
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Fredoka:wght@600;700&family=Oswald:wght@600;700&family=Poppins:wght@400;500;600&display=swap" rel="stylesheet">
 
-    header {
-      display: flex;
-      align-items: center;
-      justify-content: space-between;
-      gap: 16px;
-      margin-bottom: 44px;
-    }
+  <link rel="stylesheet" href="assets/css/styles.css">
 
-    .brand {
-      display: inline-flex;
-      align-items: center;
-      gap: 10px;
-      text-decoration: none;
-      color: var(--text);
-    }
-
-    .brand-mark {
-      width: 38px;
-      height: 38px;
-      border-radius: 50%;
-      background: #14141A;
-      color: #FAF8F5;
-      display: grid;
-      place-items: center;
-      font-family: "Fredoka", sans-serif;
-      font-weight: 700;
-      font-size: 1.15rem;
-      border: 2px solid var(--brand-orange);
-    }
-
-    .brand-name {
-      font-family: "Fredoka", sans-serif;
-      font-weight: 700;
-      font-size: 1.35rem;
-      letter-spacing: -0.02em;
-    }
-
-    .brand-name span { color: var(--brand-orange); }
-
-    .nav-actions {
-      display: flex;
-      align-items: center;
-      gap: 10px;
-    }
-
-    .btn-pill {
-      display: inline-flex;
-      align-items: center;
-      gap: 6px;
-      padding: 9px 16px;
-      border-radius: 999px;
-      font-size: 0.88rem;
-      font-weight: 500;
-      text-decoration: none;
-      border: 1px solid var(--border);
-      background: var(--surface);
-      color: var(--text);
-      cursor: pointer;
-      font-family: inherit;
-    }
-
-    .btn-primary {
-      background: var(--brand-blue);
-      color: #FFFFFF;
-      border-color: transparent;
-    }
-
-    .hero {
-      background: var(--surface);
-      border: 1px solid var(--border);
-      border-radius: 24px;
-      padding: 36px 32px;
-      margin-bottom: 28px;
-    }
-
-    .eyebrow {
-      display: inline-block;
-      font-size: 0.8rem;
-      font-weight: 600;
-      color: var(--brand-orange);
-      text-transform: uppercase;
-      letter-spacing: 0.06em;
-      margin-bottom: 10px;
-    }
-
-    h1 {
-      font-family: "Fredoka", sans-serif;
-      font-size: clamp(1.9rem, 4vw, 2.7rem);
-      line-height: 1.15;
-      margin: 0 0 14px;
-      letter-spacing: -0.02em;
-    }
-
-    .hero p {
-      max-width: 640px;
-      color: var(--text-muted);
-      margin: 0 0 22px;
-      font-size: 1rem;
-    }
-
-    .pillars {
-      display: flex;
-      flex-wrap: wrap;
-      gap: 10px;
-    }
-
-    .pillar {
-      background: var(--surface-soft);
-      padding: 8px 14px;
-      border-radius: 999px;
-      font-size: 0.84rem;
-      font-weight: 500;
-    }
-
-    .section-title {
-      font-family: "Fredoka", sans-serif;
-      font-size: 1.4rem;
-      margin: 34px 0 16px;
-    }
-
-    .grid {
-      display: grid;
-      grid-template-columns: repeat(auto-fit, minmax(260px, 1fr));
-      gap: 18px;
-    }
-
-    .card {
-      background: var(--surface);
-      border: 1px solid var(--border);
-      border-radius: 22px;
-      padding: 24px;
-      display: flex;
-      flex-direction: column;
-      justify-content: space-between;
-      gap: 16px;
-    }
-
-    .badge {
-      display: inline-block;
-      padding: 5px 12px;
-      border-radius: 999px;
-      font-size: 0.76rem;
-      font-weight: 600;
-      margin-bottom: 10px;
-    }
-
-    .badge-sage { background: var(--sage-bg); color: var(--sage-fg); }
-    .badge-amber { background: var(--amber-bg); color: var(--amber-fg); }
-    .badge-indigo { background: var(--indigo-bg); color: var(--indigo-fg); }
-
-    .card h2 {
-      font-family: "Fredoka", sans-serif;
-      font-size: 1.35rem;
-      margin: 0 0 8px;
-    }
-
-    .card p {
-      margin: 0;
-      color: var(--text-muted);
-      font-size: 0.92rem;
-    }
-
-    .card-footer {
-      display: flex;
-      align-items: center;
-      justify-content: space-between;
-      gap: 10px;
-      padding-top: 12px;
-      border-top: 1px solid var(--border);
-      font-size: 0.82rem;
-    }
-
-    .card-footer a {
-      color: var(--brand-blue);
-      text-decoration: none;
-      font-weight: 500;
-    }
-
-    footer {
-      margin-top: 48px;
-      padding-top: 24px;
-      border-top: 1px solid var(--border);
-      display: flex;
-      flex-wrap: wrap;
-      justify-content: space-between;
-      gap: 14px;
-      font-size: 0.88rem;
-      color: var(--text-muted);
-    }
-
-    footer a {
-      color: var(--text);
-      text-decoration: none;
-      font-weight: 500;
-    }
-
-    @media (max-width: 600px) {
-      .hero { padding: 26px 20px; }
-      header { margin-bottom: 28px; }
-    }
-  </style>
-</head>
-<body>
-  <div class="wrap">
-    <header>
-      <a class="brand" href="/">
-        <span class="brand-mark">K</span>
-        <span class="brand-name">Kato<span>.</span>dsgn</span>
-      </a>
-      <div class="nav-actions">
-        <a class="btn-pill" href="https://www.behance.net/katodesignstudio" target="_blank" rel="noopener">Behance</a>
-        <button class="btn-pill" id="themeToggle" type="button" aria-label="Cambiar tema">🌙 Noche</button>
-      </div>
-    </header>
-
-    <section class="hero">
-      <span class="eyebrow">Diseñado en Colombia · Android Indie</span>
-      <h1>Apps ligeras, éticas y al uso para tu día a día.</h1>
-      <p>
-        En <strong>Kato.dsgn</strong> creamos herramientas cotidianas rápidas, claras y sin ruido:
-        sin cuentas obligatorias, sin rastreo y sin suscripciones abusivas.
-      </p>
-      <div class="pillars">
-        <span class="pillar">⚡ Ligeras (~2–4 MB)</span>
-        <span class="pillar">🔒 100% locales</span>
-        <span class="pillar">🌿 Cero popups invasivos</span>
-      </div>
-    </section>
-
-    <h2 class="section-title">Suite de Apps</h2>
-    <section class="grid">
-      <article class="card">
-        <div>
-          <span class="badge badge-sage">Finanzas personales</span>
-          <h2>CuentaClara</h2>
-          <p>Controla tus ingresos y gastos en pesos colombianos (COP) en 1 o 2 toques, con saldo real vs. proyectado y respaldos locales.</p>
-        </div>
-        <div class="card-footer">
-          <span>Próximamente en Play Store</span>
-          <a href="/cuentaclara/privacidad.html">Privacidad →</a>
-        </div>
-      </article>
-
-      <article class="card">
-        <div>
-          <span class="badge badge-amber">Rutina diaria</span>
-          <h2>TuDía</h2>
-          <p>Organiza tus hábitos, medicamentos y pagos fijos en un solo lugar, con repeticiones simples y widget de próximos.</p>
-        </div>
-        <div class="card-footer">
-          <span>En preparación</span>
-          <a href="/tudia/privacidad.html">Privacidad →</a>
-        </div>
-      </article>
-
-      <article class="card">
-        <div>
-          <span class="badge badge-indigo">Notas rápidas</span>
-          <h2>TuNota</h2>
-          <p>Anota ideas, listas y datos frecuentes al instante en tarjetas limpias, con exportación local y sin distracciones.</p>
-        </div>
-        <div class="card-footer">
-          <span>En preparación</span>
-          <a href="/tunota/privacidad.html">Privacidad →</a>
-        </div>
-      </article>
-    </section>
-
-    <footer>
-      <span>© 2026 <strong>Kato.dsgn</strong> · Barranquilla, Colombia</span>
-      <div>
-        <a href="mailto:katodsgn.studio@gmail.com">katodsgn.studio@gmail.com</a>
-      </div>
-    </footer>
-  </div>
-
+  <!-- Tema sin parpadeo antes del primer paint -->
   <script>
     (function () {
-      const root = document.documentElement;
-      const btn = document.getElementById("themeToggle");
-      const saved = localStorage.getItem("kato_theme");
-      const prefersDark = window.matchMedia("(prefers-color-scheme: dark)").matches;
-      const initial = saved || (prefersDark ? "dark" : "light");
-
-      function apply(theme) {
-        if (theme === "dark") {
-          root.setAttribute("data-theme", "dark");
-          btn.textContent = "☀️ Día";
-        } else {
-          root.removeAttribute("data-theme");
-          btn.textContent = "🌙 Noche";
-        }
-      }
-
-      apply(initial);
-      btn.addEventListener("click", function () {
-        const next = root.getAttribute("data-theme") === "dark" ? "light" : "dark";
-        localStorage.setItem("kato_theme", next);
-        apply(next);
-      });
+      var doc = document.documentElement;
+      doc.classList.add('js');
+      var saved = localStorage.getItem('kato-theme');
+      var prefersDark = window.matchMedia('(prefers-color-scheme: dark)').matches;
+      var theme = saved || (prefersDark ? 'dark' : 'light');
+      doc.setAttribute('data-theme', theme);
+      var meta = document.getElementById('meta-theme-color');
+      if (meta) meta.setAttribute('content', theme === 'dark' ? '#1A1A1A' : '#2363E5');
     })();
   </script>
+
+  <!-- JSON-LD -->
+  <script type="application/ld+json">
+  {
+    "@context": "https://schema.org",
+    "@graph": [
+      {
+        "@type": "Organization",
+        "@id": "https://katodsgnstudio.github.io/#organization",
+        "name": "Kato.dsgn",
+        "url": "https://katodsgnstudio.github.io/",
+        "email": "katodsgn.studio@gmail.com",
+        "logo": "https://katodsgnstudio.github.io/assets/img/brand/logo_kato_circulo_negro.png",
+        "address": {
+          "@type": "PostalAddress",
+          "addressLocality": "Barranquilla",
+          "addressRegion": "Atlántico",
+          "addressCountry": "CO"
+        },
+        "sameAs": [
+          "https://www.behance.net/katodesignstudio",
+          "https://www.instagram.com/katodsgn.studio/"
+        ]
+      },
+      {
+        "@type": "Person",
+        "@id": "https://katodsgnstudio.github.io/#person",
+        "name": "Kato",
+        "jobTitle": "Diseñador Gráfico y Desarrollador Android Indie",
+        "worksFor": { "@id": "https://katodsgnstudio.github.io/#organization" },
+        "sameAs": [
+          "https://www.behance.net/katodesignstudio",
+          "https://www.instagram.com/katodsgn.studio/"
+        ]
+      }
+    ]
+  }
+  </script>
+</head>
+<body>
+  <a href="#contenido-principal" class="skip-link">Saltar al contenido principal</a>
+
+  <!-- Sprites SVG reutilizables (Destello ✦, Huella real de Kato, Isotipo K con gato y Check) -->
+  <svg aria-hidden="true" style="position:absolute;width:0;height:0;overflow:hidden">
+    <defs>
+      <!-- Destello 4 puntas cóncavas (estilo KATO BANNER) -->
+      <symbol id="icon-sparkle" viewBox="0 0 24 24">
+        <path fill="currentColor" d="M12 0C12.7 7.8 16.2 11.3 24 12C16.2 12.7 12.7 16.2 12 24C11.3 16.2 7.8 12.7 0 12C7.8 11.3 11.3 7.8 12 0Z"/>
+      </symbol>
+
+      <!-- Huella real (almohadilla triangular redondeada + 4 dedos en abanico) -->
+      <symbol id="icon-paw" viewBox="0 0 36 36">
+        <path fill="currentColor" d="M18 16.5C13.6 16.5 10.2 21.2 10.6 25.4C10.9 28.4 13.5 29.6 15.8 28.9C17.2 28.5 18.8 28.5 20.2 28.9C22.5 29.6 25.1 28.4 25.4 25.4C25.8 21.2 22.4 16.5 18 16.5Z"/>
+        <ellipse cx="7.4" cy="16.8" rx="2.7" ry="4.1" transform="rotate(-26 7.4 16.8)" fill="currentColor"/>
+        <ellipse cx="13.8" cy="11.2" rx="2.8" ry="4.4" transform="rotate(-10 13.8 11.2)" fill="currentColor"/>
+        <ellipse cx="22.2" cy="11.2" rx="2.8" ry="4.4" transform="rotate(10 22.2 11.2)" fill="currentColor"/>
+        <ellipse cx="28.6" cy="16.8" rx="2.7" ry="4.1" transform="rotate(26 28.6 16.8)" fill="currentColor"/>
+      </symbol>
+
+      <!-- Isotipo K oficial con cabeza de gato integrada en el brazo superior -->
+      <symbol id="kato-k-symbol" viewBox="0 0 118 135">
+        <path fill="currentColor" fill-rule="evenodd" d="
+          M 14 22
+          A 15 15 0 0 1 44 22
+          L 44 63
+          C 66 63, 81 51, 83 25
+          L 96 14
+          C 98 46, 86 68, 63 77
+          L 103 113
+          A 15 15 0 0 1 82 134
+          L 44 98
+          L 44 120
+          A 15 15 0 0 1 14 120
+          Z
+          M 54 54
+          C 69 54, 77 45, 79 27
+          L 69 34
+          C 65 32, 60 32, 56 34
+          L 49 25
+          C 48 37, 47 46, 44 52
+          C 47 53.5, 50.5 54, 54 54
+          Z
+        "/>
+      </symbol>
+
+      <symbol id="icon-check" viewBox="0 0 20 20">
+        <path fill="none" stroke="currentColor" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round" d="M4.5 10.5L8.2 14.2L15.8 6.5"/>
+      </symbol>
+    </defs>
+  </svg>
+
+  <!-- 0. NAVEGACIÓN STICKY -->
+  <header class="site-header" id="site-header">
+    <div class="container nav-inner">
+      <a href="#inicio" class="brand-logo" aria-label="Kato.dsgn — Ir al inicio">
+        <svg class="nav-wordmark-svg" viewBox="0 0 432 135" height="28" aria-hidden="true">
+          <g class="k-cat-head-hover">
+            <use href="#kato-k-symbol" x="0" y="0" width="118" height="135"/>
+          </g>
+          <!-- A -->
+          <path fill="currentColor" fill-rule="evenodd" d="
+            M 145 25 A 16 16 0 0 1 175 25 L 208 113 A 15 15 0 0 1 180 124 L 173 105 L 147 105 L 140 124 A 15 15 0 0 1 112 113 Z
+            M 160 55 L 152 81 L 168 81 Z
+          "/>
+          <!-- T -->
+          <path fill="currentColor" d="
+            M 206 20 A 14 14 0 0 1 220 6 L 296 6 A 14 14 0 0 1 296 34 L 273 34 L 273 120 A 15 15 0 0 1 243 120 L 243 34 L 220 34 A 14 14 0 0 1 206 20 Z
+          "/>
+          <!-- O -->
+          <path fill="currentColor" fill-rule="evenodd" d="
+            M 365 6 C 403 6, 430 33, 430 70 C 430 107, 403 135, 365 135 C 327 135, 300 107, 300 70 C 300 33, 327 6, 365 6 Z
+            M 365 36 C 345 36, 331 50, 331 70 C 331 90, 345 105, 365 105 C 385 105, 399 90, 399 70 C 399 50, 385 36, 365 36 Z
+          "/>
+        </svg>
+        <span class="wordmark-suffix">.dsgn</span>
+      </a>
+
+      <nav class="nav-links" aria-label="Navegación principal">
+        <a href="#apps" class="nav-link" data-section="apps">Apps</a>
+        <a href="#diseno" class="nav-link" data-section="diseno">Diseño</a>
+        <a href="#filosofia" class="nav-link" data-section="filosofia">Filosofía</a>
+        <a href="#contacto" class="nav-link" data-section="contacto">Contacto</a>
+      </nav>
+
+      <div class="nav-actions">
+        <button type="button" class="btn-theme" id="theme-toggle" aria-label="Cambiar entre modo día y modo noche" title="Cambiar tema">
+          <svg class="icon-sun" viewBox="0 0 24 24" width="20" height="20" aria-hidden="true">
+            <circle cx="12" cy="12" r="4.5" fill="currentColor"/>
+            <path stroke="currentColor" stroke-width="2" stroke-linecap="round" d="M12 2v2.5M12 19.5V22M4.93 4.93l1.77 1.77M17.3 17.3l1.77 1.77M2 12h2.5M19.5 12H22M4.93 19.07l1.77-1.77M17.3 6.7l1.77-1.77"/>
+          </svg>
+          <svg class="icon-moon" viewBox="0 0 24 24" width="20" height="20" aria-hidden="true">
+            <path fill="currentColor" d="M20.35 15.35A9 9 0 0 1 8.65 3.65a9 9 0 1 0 11.7 11.7Z"/>
+          </svg>
+        </button>
+
+        <button type="button" class="btn-menu-mobile" id="mobile-menu-open" aria-label="Abrir menú de navegación" aria-expanded="false" aria-controls="mobile-sheet">
+          <svg viewBox="0 0 24 24" width="22" height="22" aria-hidden="true">
+            <path stroke="currentColor" stroke-width="2.4" stroke-linecap="round" d="M4 7h16M4 12h16M4 17h16"/>
+          </svg>
+        </button>
+      </div>
+    </div>
+  </header>
+
+  <!-- BOTTOM SHEET MÓVIL -->
+  <div class="sheet-backdrop" id="sheet-backdrop" hidden></div>
+  <aside class="mobile-sheet" id="mobile-sheet" role="dialog" aria-modal="true" aria-label="Menú móvil" hidden>
+    <div class="sheet-handle-wrap">
+      <span class="sheet-handle" aria-hidden="true">
+        <svg width="16" height="16"><use href="#icon-paw"/></svg>
+      </span>
+    </div>
+    <nav class="sheet-nav" aria-label="Enlaces móviles">
+      <a href="#apps" class="sheet-link">Apps</a>
+      <a href="#diseno" class="sheet-link">Diseño</a>
+      <a href="#filosofia" class="sheet-link">Filosofía</a>
+      <a href="#contacto" class="sheet-link">Contacto</a>
+    </nav>
+    <div class="sheet-footer">
+      <a href="mailto:katodsgn.studio@gmail.com" class="sheet-mail">katodsgn.studio@gmail.com</a>
+      <button type="button" class="btn-sheet-close" id="mobile-menu-close">Cerrar</button>
+    </div>
+  </aside>
+
+  <main id="contenido-principal">
+    <!-- 1. HERO (BLOQUE AZUL A SANGRE — RECREANDO PORTADA PORTAFOLIO 2026) -->
+    <section class="hero block-blue" id="inicio" aria-labelledby="hero-heading">
+      <!-- Rastro de huellas en S en el borde derecho (como Huellas caminoi.png, solo desktop) -->
+      <div class="paw-trail-vertical" aria-hidden="true">
+        <svg class="paw-step" style="--p:0"><use href="#icon-paw"/></svg>
+        <svg class="paw-step" style="--p:1"><use href="#icon-paw"/></svg>
+        <svg class="paw-step" style="--p:2"><use href="#icon-paw"/></svg>
+        <svg class="paw-step" style="--p:3"><use href="#icon-paw"/></svg>
+        <svg class="paw-step" style="--p:4"><use href="#icon-paw"/></svg>
+        <svg class="paw-step" style="--p:5"><use href="#icon-paw"/></svg>
+      </div>
+
+      <!-- Grupo de huellas esquina inferior izquierda (como PORTADA PORTAFOLIO 2026) -->
+      <div class="paw-cluster-bl" aria-hidden="true">
+        <svg class="paw-step p-1" style="--p:0"><use href="#icon-paw"/></svg>
+        <svg class="paw-step p-2" style="--p:1"><use href="#icon-paw"/></svg>
+        <svg class="paw-step p-3" style="--p:2"><use href="#icon-paw"/></svg>
+        <svg class="paw-step p-4" style="--p:3"><use href="#icon-paw"/></svg>
+        <svg class="paw-step p-5" style="--p:4"><use href="#icon-paw"/></svg>
+      </div>
+
+      <!-- Grupo de huellas esquina inferior derecha (como PORTADA PORTAFOLIO 2026) -->
+      <div class="paw-cluster-br" aria-hidden="true">
+        <svg class="paw-step p-1" style="--p:0"><use href="#icon-paw"/></svg>
+        <svg class="paw-step p-2" style="--p:1"><use href="#icon-paw"/></svg>
+        <svg class="paw-step p-3" style="--p:2"><use href="#icon-paw"/></svg>
+        <svg class="paw-step p-4" style="--p:3"><use href="#icon-paw"/></svg>
+      </div>
+
+      <div class="container hero-container">
+        <!-- Fila superior de 3 columnas (exacta a la portada oficial) -->
+        <div class="hero-top-bar">
+          <a href="mailto:katodsgn.studio@gmail.com">katodsgn.studio@gmail.com</a>
+          <a href="https://www.instagram.com/katodsgn.studio/" target="_blank" rel="noopener">@katodsgn.studio</a>
+          <a href="https://www.behance.net/katodesignstudio" target="_blank" rel="noopener">behance.net/katodesignstudio ↗</a>
+        </div>
+
+        <!-- Escenario central: Eyebrow + Wordmark KATO + 3 Gatos sólidos + Etiqueta 2026 -->
+        <div class="hero-stage">
+          <h1 id="hero-heading" class="sr-only">Kato.dsgn</h1>
+
+          <p class="eyebrow eyebrow-condensed eyebrow-on-blue">
+            ESTUDIO INDIE
+            <svg class="sparkle" width="14" height="14" aria-hidden="true"><use href="#icon-sparkle"/></svg>
+            BARRANQUILLA, CO
+          </p>
+
+          <div class="hero-wordmark-wrap">
+            <!-- Wordmark oficial KATO con kerning cerrado y K con gato en negativo -->
+            <svg class="hero-wordmark-svg" viewBox="0 0 432 135" aria-hidden="true">
+              <g class="hero-letter" style="--l:0">
+                <use href="#kato-k-symbol" x="0" y="0" width="118" height="135"/>
+              </g>
+              <g class="hero-letter" style="--l:1">
+                <path fill="currentColor" fill-rule="evenodd" d="
+                  M 145 25 A 16 16 0 0 1 175 25 L 208 113 A 15 15 0 0 1 180 124 L 173 105 L 147 105 L 140 124 A 15 15 0 0 1 112 113 Z
+                  M 160 55 L 152 81 L 168 81 Z
+                "/>
+              </g>
+              <g class="hero-letter" style="--l:2">
+                <path fill="currentColor" d="
+                  M 206 20 A 14 14 0 0 1 220 6 L 296 6 A 14 14 0 0 1 296 34 L 273 34 L 273 120 A 15 15 0 0 1 243 120 L 243 34 L 220 34 A 14 14 0 0 1 206 20 Z
+                "/>
+              </g>
+              <g class="hero-letter" style="--l:3">
+                <path fill="currentColor" fill-rule="evenodd" d="
+                  M 365 6 C 403 6, 430 33, 430 70 C 430 107, 403 135, 365 135 C 327 135, 300 107, 300 70 C 300 33, 327 6, 365 6 Z
+                  M 365 36 C 345 36, 331 50, 331 70 C 331 90, 345 105, 365 105 C 385 105, 399 90, 399 70 C 399 50, 385 36, 365 36 Z
+                "/>
+              </g>
+            </svg>
+
+            <!-- GATO 1: Estirándose sobre la T (silueta sólida crema + ojos calados, oculto en móvil) -->
+            <div class="hero-cat cat-stretching" aria-hidden="true">
+              <svg viewBox="0 0 160 110" fill="none">
+                <g id="cat-stretch-tail">
+                  <path fill="#FCFBF8" d="M45 64 C32 45, 28 22, 42 10 C49 4, 58 10, 54 18 C51 23, 44 19, 44 26 C44 37, 52 50, 59 58 Z"/>
+                </g>
+                <!-- Cuerpo estirado sólido -->
+                <path fill="#FCFBF8" d="
+                  M 44 64
+                  C 43 76, 46 89, 49 98
+                  L 64 98
+                  C 64 88, 67 84, 78 88
+                  L 124 98
+                  C 132 99, 134 91, 126 88
+                  L 111 82
+                  L 128 83
+                  C 135 83, 136 76, 129 74
+                  L 113 70
+                  C 113 61, 108 55, 101 53
+                  L 100 41
+                  L 89 49
+                  C 85 48, 81 48, 77 49
+                  L 68 41
+                  L 66 53
+                  C 56 55, 48 58, 44 64
+                  Z
+                "/>
+                <!-- Ojos inclinados - ' -->
+                <ellipse cx="83" cy="63" rx="4.2" ry="2.2" transform="rotate(24 83 63)" fill="#1A1A1A"/>
+                <ellipse cx="95" cy="62" rx="2.3" ry="4" transform="rotate(18 95 62)" fill="#1A1A1A"/>
+              </svg>
+            </div>
+
+            <!-- GATO 2: Dormido hecho ovillo sobre la O con zzz -->
+            <div class="hero-cat cat-sleeping" aria-hidden="true">
+              <svg viewBox="0 0 140 95" fill="none">
+                <text class="zzz z1" x="102" y="34" fill="#FCFBF8" font-family="Fredoka, sans-serif" font-weight="700" font-size="13">z</text>
+                <text class="zzz z2" x="112" y="23" fill="#FCFBF8" font-family="Fredoka, sans-serif" font-weight="700" font-size="16">z</text>
+                <text class="zzz z3" x="124" y="13" fill="#FCFBF8" font-family="Fredoka, sans-serif" font-weight="700" font-size="19">z</text>
+                <!-- Ovillo sólido crema -->
+                <path fill="#FCFBF8" d="
+                  M 18 76
+                  C 16 53, 38 42, 62 47
+                  C 64 38, 67 30, 70 25
+                  L 79 35
+                  C 84 34, 89 34, 93 35
+                  L 102 25
+                  C 105 32, 107 41, 106 50
+                  C 111 58, 110 71, 102 78
+                  C 92 85, 30 85, 18 76
+                  Z
+                "/>
+                <!-- Ojos cerrados - - -->
+                <rect x="75" y="52" width="8" height="3.2" rx="1.6" fill="#1A1A1A"/>
+                <rect x="90" y="52" width="8" height="3.2" rx="1.6" fill="#1A1A1A"/>
+              </svg>
+            </div>
+
+            <!-- GATO 3: Sentado con ojos grandes o.o asomado en el hueco entre la K y la A -->
+            <div class="hero-cat cat-sitting" aria-hidden="true">
+              <svg viewBox="0 0 80 110" fill="none">
+                <!-- Cuerpo sólido crema asomado -->
+                <path fill="#FCFBF8" d="
+                  M 22 108
+                  C 21 82, 23 64, 24 46
+                  L 22 22
+                  L 34 35
+                  C 38 33, 42 33, 46 35
+                  L 58 22
+                  L 56 46
+                  C 57 64, 59 82, 58 108
+                  Z
+                "/>
+                <!-- Ojos grandes o.o con parpadeo, pupilas móviles y brillos blancos -->
+                <g class="cat-eyes-blink">
+                  <g class="cat-pupil">
+                    <ellipse cx="33" cy="52" rx="4.4" ry="5.8" fill="#1A1A1A"/>
+                    <circle cx="31.6" cy="50" r="1.4" fill="#FCFBF8"/>
+                  </g>
+                  <g class="cat-pupil">
+                    <ellipse cx="47" cy="52" rx="4.4" ry="5.8" fill="#1A1A1A"/>
+                    <circle cx="45.6" cy="50" r="1.4" fill="#FCFBF8"/>
+                  </g>
+                </g>
+                <!-- Naricita -->
+                <ellipse cx="40" cy="57.5" rx="1.8" ry="1.3" fill="#1A1A1A"/>
+              </svg>
+            </div>
+          </div>
+
+          <p class="hero-year-tag">2026—DISEÑO &amp; APPS</p>
+        </div>
+
+        <div class="hero-copy-row">
+          <div class="hero-text-block">
+            <h2 class="hero-tagline">Diseño que se siente. Apps que no estorban.</h2>
+            <p class="hero-lead">Diseño marcas e ilustraciones con carácter, y construyo apps Android ligeras, sin cuentas y sin rastreo.</p>
+          </div>
+          <div class="hero-cta-group">
+            <a href="#apps" class="btn btn-cream">
+              <span>Ver apps</span>
+              <span class="btn-arrow" aria-hidden="true">→</span>
+            </a>
+            <a href="#diseno" class="btn btn-outline-cream">
+              <span>Ver portafolio</span>
+            </a>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- DOBLE PUERTA (MONTA SOBRE EL BORDE DEL HERO) -->
+    <section class="double-door-section" aria-label="Explorar áreas del estudio">
+      <div class="container">
+        <div class="double-door-grid">
+          <a href="#apps" class="door-card door-apps reveal" style="--i:0">
+            <div class="door-top">
+              <div class="door-icons" aria-hidden="true">
+                <span class="door-circle-badge">
+                  <img src="assets/img/apps/ic_playstore_512.png" alt="" width="36" height="36">
+                </span>
+                <span class="door-circle-badge door-badge-alt">TD</span>
+                <span class="door-circle-badge door-badge-alt">TN</span>
+              </div>
+              <span class="door-arrow" aria-hidden="true">↓</span>
+            </div>
+            <h2 class="door-title">Apps que no estorban</h2>
+            <p class="door-desc">Herramientas Android ligeras (~1.7 MB), 100% offline y sin cuentas obligatorias.</p>
+          </a>
+
+          <a href="#diseno" class="door-card door-design reveal" style="--i:1">
+            <div class="door-top">
+              <span class="door-pill">BRANDING · ILUSTRACIÓN</span>
+              <span class="door-arrow" aria-hidden="true">↓</span>
+            </div>
+            <h2 class="door-title">Marcas con carácter</h2>
+            <p class="door-desc">Identidades visuales, rebranding e ilustración con personalidad propia.</p>
+          </a>
+        </div>
+      </div>
+    </section>
+
+    <!-- 2. SECCIÓN APPS (CREMA / GRAFITO) -->
+    <section class="section section-apps" id="apps" aria-labelledby="apps-heading">
+      <div class="container">
+        <header class="section-header reveal" style="--i:0">
+          <p class="eyebrow eyebrow-condensed eyebrow-blue">
+            SUITE ANDROID
+            <svg class="sparkle" width="14" height="14" aria-hidden="true"><use href="#icon-sparkle"/></svg>
+          </p>
+          <h2 id="apps-heading" class="section-title">Herramientas diarias, sin agobios.</h2>
+          <p class="section-subtitle">Pesan menos que una foto, funcionan sin internet y tus datos nunca salen de tu teléfono.</p>
+        </header>
+
+        <div class="apps-grid">
+          <!-- APP 1: CuentaClara -->
+          <article class="app-card reveal" style="--i:0">
+            <div class="app-card-head">
+              <div class="app-icon-circle">
+                <img src="assets/img/apps/ic_playstore_512.png" alt="Ícono de CuentaClara" width="72" height="72" loading="lazy">
+              </div>
+              <div class="app-badges">
+                <span class="badge">Sin cuentas</span>
+                <span class="badge">Offline</span>
+                <span class="badge">~1.7 MB</span>
+              </div>
+            </div>
+
+            <h3 class="app-name">CuentaClara</h3>
+            <p class="app-promise">Tus finanzas personales, al uso.</p>
+
+            <ul class="app-benefits">
+              <li>
+                <svg class="check-icon" width="18" height="18" aria-hidden="true"><use href="#icon-check"/></svg>
+                <span>Movimientos en 1 tap</span>
+              </li>
+              <li>
+                <svg class="check-icon" width="18" height="18" aria-hidden="true"><use href="#icon-check"/></svg>
+                <span>Atajos de monto (+10/20/50/100 mil)</span>
+              </li>
+              <li>
+                <svg class="check-icon" width="18" height="18" aria-hidden="true"><use href="#icon-check"/></svg>
+                <span>Respaldo local en CSV y JSON</span>
+              </li>
+            </ul>
+
+            <div class="app-card-actions">
+              <!-- TODO: Añadir URL real de Google Play en data-play-url -->
+              <a class="btn btn-play" data-play-url="" aria-disabled="true">Próximamente en Google Play</a>
+              <a href="cuentaclara/privacidad.html" class="app-privacy-link">Privacidad</a>
+            </div>
+          </article>
+
+          <!-- APP 2: TuDía -->
+          <article class="app-card reveal" style="--i:1">
+            <div class="app-card-head">
+              <div class="app-icon-circle app-icon-placeholder" aria-hidden="true">
+                <!-- TODO: Reemplazar con ícono oficial de TuDía en assets/img/apps/ -->
+                <span>TD</span>
+              </div>
+              <div class="app-badges">
+                <span class="badge">Sin cuentas</span>
+                <span class="badge">Offline</span>
+                <span class="badge">~1.6 MB</span>
+              </div>
+            </div>
+
+            <h3 class="app-name">TuDía</h3>
+            <p class="app-promise">Recordatorios y rutina diaria, sin ruido.</p>
+
+            <ul class="app-benefits">
+              <li>
+                <svg class="check-icon" width="18" height="18" aria-hidden="true"><use href="#icon-check"/></svg>
+                <span>Recordatorios rápidos sin configuraciones eternas</span>
+              </li>
+              <!-- TODO: Verificar y completar los 2 beneficios restantes de TuDía -->
+              <li>
+                <svg class="check-icon" width="18" height="18" aria-hidden="true"><use href="#icon-check"/></svg>
+                <span>Datos guardados 100% en tu dispositivo</span>
+              </li>
+              <li>
+                <svg class="check-icon" width="18" height="18" aria-hidden="true"><use href="#icon-check"/></svg>
+                <span>Interfaz clara para día y noche</span>
+              </li>
+            </ul>
+
+            <div class="app-card-actions">
+              <!-- TODO: Añadir URL real de Google Play en data-play-url -->
+              <a class="btn btn-play" data-play-url="" aria-disabled="true">Próximamente en Google Play</a>
+              <a href="tudia/privacidad.html" class="app-privacy-link">Privacidad</a>
+            </div>
+          </article>
+
+          <!-- APP 3: TuNota -->
+          <article class="app-card reveal" style="--i:2">
+            <div class="app-card-head">
+              <div class="app-icon-circle app-icon-placeholder" aria-hidden="true">
+                <!-- TODO: Reemplazar con ícono oficial de TuNota en assets/img/apps/ -->
+                <span>TN</span>
+              </div>
+              <div class="app-badges">
+                <span class="badge">Sin cuentas</span>
+                <span class="badge">Offline</span>
+                <span class="badge">Ligera</span>
+              </div>
+            </div>
+
+            <h3 class="app-name">TuNota</h3>
+            <p class="app-promise">Notas rápidas que se quedan contigo.</p>
+
+            <ul class="app-benefits">
+              <li>
+                <svg class="check-icon" width="18" height="18" aria-hidden="true"><use href="#icon-check"/></svg>
+                <span>Abre y escribe al instante, sin sincronización forzosa</span>
+              </li>
+              <!-- TODO: Verificar y completar los 2 beneficios restantes de TuNota -->
+              <li>
+                <svg class="check-icon" width="18" height="18" aria-hidden="true"><use href="#icon-check"/></svg>
+                <span>Almacenamiento 100% local y privado</span>
+              </li>
+              <li>
+                <svg class="check-icon" width="18" height="18" aria-hidden="true"><use href="#icon-check"/></svg>
+                <span>Sin anuncios que interrumpan tus ideas</span>
+              </li>
+            </ul>
+
+            <div class="app-card-actions">
+              <!-- TODO: Añadir URL real de Google Play en data-play-url -->
+              <a class="btn btn-play" data-play-url="" aria-disabled="true">Próximamente en Google Play</a>
+              <a href="tunota/privacidad.html" class="app-privacy-link">Privacidad</a>
+            </div>
+          </article>
+        </div>
+      </div>
+    </section>
+
+    <!-- 3. SECCIÓN DISEÑO / PORTAFOLIO (BLOQUE GRAFITO) -->
+    <section class="section block-dark" id="diseno" aria-labelledby="design-heading">
+      <div class="container">
+        <div class="design-header-row reveal" style="--i:0">
+          <div>
+            <p class="eyebrow eyebrow-condensed eyebrow-orange">
+              PORTAFOLIO
+              <svg class="sparkle" width="14" height="14" aria-hidden="true"><use href="#icon-sparkle"/></svg>
+            </p>
+            <h2 id="design-heading" class="section-title">Marcas con carácter, ilustración con alma.</h2>
+          </div>
+
+          <!-- Chips de filtrado -->
+          <div class="filter-chips" role="group" aria-label="Filtrar proyectos por categoría">
+            <button type="button" class="chip" data-filter="all" aria-pressed="true">Todo</button>
+            <button type="button" class="chip" data-filter="branding" aria-pressed="false">Branding</button>
+            <button type="button" class="chip" data-filter="ilustracion" aria-pressed="false">Ilustración</button>
+            <button type="button" class="chip" data-filter="rebranding" aria-pressed="false">Rebranding</button>
+          </div>
+        </div>
+
+        <!-- Grid asimétrico 12 columnas -->
+        <div class="portfolio-grid" id="portfolio-grid">
+          <!-- PROYECTO 1: KATO Brand Identity (8 columnas, 16:10 — recrea KATO1.jpg) -->
+          <a href="https://www.behance.net/katodesignstudio" target="_blank" rel="noopener" class="project-card project-featured project-kato reveal" data-category="branding" style="--i:0">
+            <div class="project-cover cover-kato">
+              <div class="kato-board-left" aria-hidden="true">
+                <span class="kato-board-sub">Diseño de marca personal</span>
+                <svg class="kato-board-wm" viewBox="0 0 432 135">
+                  <g class="k-cat-head-hover">
+                    <use href="#kato-k-symbol" x="0" y="0" width="118" height="135"/>
+                  </g>
+                  <path fill="currentColor" fill-rule="evenodd" d="
+                    M 145 25 A 16 16 0 0 1 175 25 L 208 113 A 15 15 0 0 1 180 124 L 173 105 L 147 105 L 140 124 A 15 15 0 0 1 112 113 Z
+                    M 160 55 L 152 81 L 168 81 Z
+                  "/>
+                  <path fill="currentColor" d="
+                    M 206 20 A 14 14 0 0 1 220 6 L 296 6 A 14 14 0 0 1 296 34 L 273 34 L 273 120 A 15 15 0 0 1 243 120 L 243 34 L 220 34 A 14 14 0 0 1 206 20 Z
+                  "/>
+                  <path fill="currentColor" fill-rule="evenodd" d="
+                    M 365 6 C 403 6, 430 33, 430 70 C 430 107, 403 135, 365 135 C 327 135, 300 107, 300 70 C 300 33, 327 6, 365 6 Z
+                    M 365 36 C 345 36, 331 50, 331 70 C 331 90, 345 105, 365 105 C 385 105, 399 90, 399 70 C 399 50, 385 36, 365 36 Z
+                  "/>
+                </svg>
+                <div class="kato-board-tags">
+                  <span class="kb-t1">moderna</span>
+                  <span class="kb-t2">cercana</span>
+                  <span class="kb-t3">flexible</span>
+                </div>
+              </div>
+
+              <!-- Círculos de logos de KATO1.jpg con parallax interno en hover -->
+              <div class="kato-circles-cluster" aria-hidden="true">
+                <span class="kb-circle kb-c1">
+                  <svg viewBox="0 0 118 135" width="38" height="44"><use href="#kato-k-symbol"/></svg>
+                </span>
+                <span class="kb-circle kb-c2">
+                  <svg viewBox="0 0 118 135" width="52" height="60"><use href="#kato-k-symbol"/></svg>
+                </span>
+                <span class="kb-circle kb-c3">
+                  <svg viewBox="0 0 118 135" width="32" height="36"><use href="#kato-k-symbol"/></svg>
+                </span>
+                <span class="kb-circle kb-c4">
+                  <svg viewBox="0 0 118 135" width="28" height="32"><use href="#kato-k-symbol"/></svg>
+                </span>
+                <span class="kb-circle kb-c5">KATO</span>
+                <span class="kb-circle kb-c6">KATO</span>
+              </div>
+            </div>
+            <div class="project-meta">
+              <div>
+                <h3 class="project-title">KATO Brand Identity</h3>
+                <p class="project-cat">Branding · Identidad Visual</p>
+              </div>
+              <span class="project-year">2026 ↗</span>
+            </div>
+          </a>
+
+          <!-- PROYECTO 2: Moon's Rebranding (4 columnas, 4:5, retícula animada) -->
+          <a href="https://www.behance.net/katodesignstudio" target="_blank" rel="noopener" class="project-card project-tall project-moons reveal" data-category="rebranding" style="--i:1">
+            <div class="project-cover cover-moons">
+              <svg class="moons-grid-svg" viewBox="0 0 320 400" aria-hidden="true">
+                <line x1="40" y1="0" x2="40" y2="400"/>
+                <line x1="160" y1="0" x2="160" y2="400"/>
+                <line x1="280" y1="0" x2="280" y2="400"/>
+                <line x1="0" y1="110" x2="320" y2="110"/>
+                <line x1="0" y1="200" x2="320" y2="200"/>
+                <line x1="0" y1="290" x2="320" y2="290"/>
+                <circle cx="160" cy="200" r="88"/>
+                <circle cx="160" cy="200" r="46"/>
+              </svg>
+              <span class="moons-wordmark">MOON'S</span>
+            </div>
+            <div class="project-meta">
+              <div>
+                <h3 class="project-title">Moon's Rebranding</h3>
+                <p class="project-cat">Rebranding · Construcción de Logo</p>
+              </div>
+              <span class="project-year">2025 ↗</span>
+            </div>
+          </a>
+
+          <!-- PROYECTO 3: Doodle Ilustración (4 columnas) -->
+          <a href="https://www.behance.net/katodesignstudio" target="_blank" rel="noopener" class="project-card project-third reveal" data-category="ilustracion" style="--i:2">
+            <div class="project-cover">
+              <img src="assets/img/portfolio/kato_doodles.jpg" alt="Serie de personajes gatos doodle blancos sobre fondo azul" width="600" height="450" loading="lazy">
+            </div>
+            <div class="project-meta">
+              <div>
+                <h3 class="project-title">Gatos Doodle — Serie</h3>
+                <p class="project-cat">Ilustración · Personajes</p>
+              </div>
+              <span class="project-year">2026 ↗</span>
+            </div>
+          </a>
+
+          <!-- PLACEHOLDERS PRÓXIMAMENTE (4 columnas c/u) -->
+          <a href="https://www.behance.net/katodesignstudio" target="_blank" rel="noopener" class="project-card project-third project-soon reveal" data-category="branding" style="--i:3">
+            <div class="project-cover cover-soon">
+              <svg class="sparkle" width="28" height="28" aria-hidden="true"><use href="#icon-sparkle"/></svg>
+              <span>Caso en preparación</span>
+            </div>
+            <div class="project-meta">
+              <div>
+                <h3 class="project-title">Identidad Comercial</h3>
+                <p class="project-cat">Branding · Próximamente</p>
+              </div>
+              <span class="project-year">2026</span>
+            </div>
+          </a>
+
+          <a href="https://www.behance.net/katodesignstudio" target="_blank" rel="noopener" class="project-card project-third project-soon reveal" data-category="ilustracion" style="--i:4">
+            <div class="project-cover cover-soon">
+              <svg class="sparkle" width="28" height="28" aria-hidden="true"><use href="#icon-sparkle"/></svg>
+              <span>Caso en preparación</span>
+            </div>
+            <div class="project-meta">
+              <div>
+                <h3 class="project-title">Stickers &amp; Gráfica Indie</h3>
+                <p class="project-cat">Ilustración · Próximamente</p>
+              </div>
+              <span class="project-year">2026</span>
+            </div>
+          </a>
+        </div>
+
+        <!-- Pie de sección portafolio -->
+        <div class="design-footer reveal" style="--i:0">
+          <p class="services-list">
+            <span>Branding</span>
+            <svg class="sparkle" width="12" height="12" aria-hidden="true"><use href="#icon-sparkle"/></svg>
+            <span>Identidad visual</span>
+            <svg class="sparkle" width="12" height="12" aria-hidden="true"><use href="#icon-sparkle"/></svg>
+            <span>Ilustración digital</span>
+            <svg class="sparkle" width="12" height="12" aria-hidden="true"><use href="#icon-sparkle"/></svg>
+            <span>UI de apps</span>
+          </p>
+          <a href="https://www.behance.net/katodesignstudio" target="_blank" rel="noopener" class="btn btn-orange">
+            <span>Ver todo en Behance</span>
+            <span class="btn-arrow" aria-hidden="true">↗</span>
+          </a>
+        </div>
+      </div>
+    </section>
+
+    <!-- 4. SECCIÓN FILOSOFÍA (CREMA / GRAFITO) -->
+    <section class="section section-philosophy" id="filosofia" aria-labelledby="philosophy-heading">
+      <!-- Rastro diagonal de huellas sobre fondo claro -->
+      <div class="paw-diagonal-bg" aria-hidden="true">
+        <svg class="paw-step" style="--p:0"><use href="#icon-paw"/></svg>
+        <svg class="paw-step" style="--p:1"><use href="#icon-paw"/></svg>
+        <svg class="paw-step" style="--p:2"><use href="#icon-paw"/></svg>
+        <svg class="paw-step" style="--p:3"><use href="#icon-paw"/></svg>
+        <svg class="paw-step" style="--p:4"><use href="#icon-paw"/></svg>
+        <svg class="paw-step" style="--p:5"><use href="#icon-paw"/></svg>
+      </div>
+
+      <div class="container">
+        <h2 id="philosophy-heading" class="sr-only">Filosofía de trabajo y ética digital</h2>
+
+        <div class="pillars-grid reveal" style="--i:0">
+          <div class="pillar">
+            <h3 class="pillar-title">100% local.</h3>
+            <p class="pillar-desc">Tu información vive únicamente en tu teléfono, bajo tu control y exportable cuando quieras.</p>
+          </div>
+
+          <div class="pillar-divider" aria-hidden="true">
+            <svg class="sparkle" width="28" height="28"><use href="#icon-sparkle"/></svg>
+          </div>
+
+          <div class="pillar">
+            <h3 class="pillar-title">Cero cuentas.</h3>
+            <p class="pillar-desc">Instalas, abres y usas en el primer segundo. Sin registros, contraseñas ni nube obligatoria.</p>
+          </div>
+
+          <div class="pillar-divider" aria-hidden="true">
+            <svg class="sparkle" width="28" height="28"><use href="#icon-sparkle"/></svg>
+          </div>
+
+          <div class="pillar">
+            <h3 class="pillar-title">Cero ruido.</h3>
+            <p class="pillar-desc">Interfaces directas que resuelven en pocos taps, sin notificaciones invasivas ni relleno.</p>
+          </div>
+        </div>
+
+        <!-- Franja de cifras con contador -->
+        <div class="stats-strip reveal" style="--i:1">
+          <div class="stat-item">
+            <span class="stat-number">~<span data-counter="1.7" data-decimals="1">1.7</span> MB</span>
+            <span class="stat-label">peso promedio</span>
+          </div>
+          <div class="stat-item">
+            <span class="stat-number" data-counter="0" data-decimals="0">0</span>
+            <span class="stat-label">rastreadores</span>
+          </div>
+          <div class="stat-item">
+            <span class="stat-number" data-counter="0" data-decimals="0">0</span>
+            <span class="stat-label">cuentas obligatorias</span>
+          </div>
+          <div class="stat-item">
+            <span class="stat-number" data-counter="0" data-decimals="0">0</span>
+            <span class="stat-label">anuncios invasivos</span>
+          </div>
+        </div>
+
+        <p class="philosophy-footnote reveal" style="--i:2">
+          Esta web también lo cumple: <strong>sin cookies ni analytics.</strong>
+        </p>
+      </div>
+    </section>
+
+    <!-- 5. SECCIÓN CONTACTO (BLOQUE AZUL A SANGRE — CON GATO ASOMADO Y PALABRAS CURVAS DE KATO1) -->
+    <section class="section block-blue section-contact" id="contacto" aria-labelledby="contact-heading">
+      <div class="paw-cluster-br" aria-hidden="true">
+        <svg class="paw-step p-1" style="--p:0"><use href="#icon-paw"/></svg>
+        <svg class="paw-step p-2" style="--p:1"><use href="#icon-paw"/></svg>
+        <svg class="paw-step p-3" style="--p:2"><use href="#icon-paw"/></svg>
+        <svg class="paw-step p-4" style="--p:3"><use href="#icon-paw"/></svg>
+      </div>
+
+      <div class="container contact-grid">
+        <div class="contact-main reveal" style="--i:0">
+          <h2 id="contact-heading" class="contact-title">¿Hablamos?</h2>
+          <p class="contact-lead">Branding, ilustración o una idea de app: cuéntame.</p>
+
+          <p class="contact-email">katodsgn.studio@gmail.com</p>
+
+          <div class="contact-actions">
+            <a href="mailto:katodsgn.studio@gmail.com?subject=Hola%20Kato.dsgn" class="btn btn-cream">
+              <span>Escribir</span>
+              <span class="btn-arrow" aria-hidden="true">→</span>
+            </a>
+            <button type="button" class="btn btn-outline-cream" id="copy-email-btn" data-email="katodsgn.studio@gmail.com">
+              <span>Copiar</span>
+            </button>
+            <span class="copy-toast" id="copy-toast" role="status" aria-live="polite"></span>
+          </div>
+
+          <div class="contact-socials">
+            <a href="https://www.instagram.com/katodsgn.studio/" target="_blank" rel="noopener">Instagram @katodsgn.studio ↗</a>
+            <span aria-hidden="true">·</span>
+            <a href="https://www.behance.net/katodesignstudio" target="_blank" rel="noopener">Behance ↗</a>
+          </div>
+        </div>
+
+        <!-- Gato sentado sólido crema (como KATO1.jpg abajo izquierda) + palabras con curva -->
+        <div class="contact-visual reveal" style="--i:1" aria-hidden="true">
+          <div class="contact-cat">
+            <svg viewBox="0 0 110 130" fill="none">
+              <!-- Cola y cuerpo sentado sólido -->
+              <path fill="#FCFBF8" d="
+                M 38 128
+                C 34 114, 20 96, 14 78
+                C 11 69, 20 65, 24 74
+                C 29 86, 36 96, 40 102
+                C 39 80, 41 62, 42 46
+                L 40 22
+                L 53 35
+                C 57 33, 62 33, 66 35
+                L 79 22
+                L 77 46
+                C 78 68, 79 96, 78 128
+                Z
+              "/>
+              <!-- Ojos grandes o.o con parpadeo y pupilas móviles -->
+              <g class="cat-eyes-blink">
+                <g class="cat-pupil">
+                  <ellipse cx="52" cy="52" rx="4.6" ry="6" fill="#1A1A1A"/>
+                  <circle cx="50.5" cy="50" r="1.5" fill="#FCFBF8"/>
+                </g>
+                <g class="cat-pupil">
+                  <ellipse cx="67" cy="52" rx="4.6" ry="6" fill="#1A1A1A"/>
+                  <circle cx="65.5" cy="50" r="1.5" fill="#FCFBF8"/>
+                </g>
+              </g>
+              <ellipse cx="59.5" cy="58" rx="2" ry="1.4" fill="#1A1A1A"/>
+            </svg>
+          </div>
+
+          <div class="curved-words">
+            <span class="c-word w-1">moderna</span>
+            <span class="c-word w-2">cercana</span>
+            <span class="c-word w-3">flexible</span>
+          </div>
+        </div>
+      </div>
+    </section>
+  </main>
+
+  <!-- 6. FOOTER (BLOQUE GRAFITO) -->
+  <footer class="site-footer block-dark">
+    <div class="container footer-inner">
+      <div class="footer-brand">
+        <span class="footer-isotipo-circle" aria-hidden="true">
+          <svg viewBox="0 0 118 135" width="24" height="28"><use href="#kato-k-symbol"/></svg>
+        </span>
+        <p>© 2026 Kato.dsgn · Hecho con calma en Barranquilla, Colombia</p>
+      </div>
+
+      <nav class="footer-links" aria-label="Políticas de privacidad de aplicaciones">
+        <a href="cuentaclara/privacidad.html">Privacidad CuentaClara</a>
+        <a href="tudia/privacidad.html">Privacidad TuDía</a>
+        <a href="tunota/privacidad.html">Privacidad TuNota</a>
+      </nav>
+
+      <p class="footer-ethics">Sin cookies. Sin rastreo.</p>
+    </div>
+  </footer>
+
+  <script src="assets/js/main.js" defer></script>
 </body>
 </html>
